@@ -26,6 +26,9 @@ def run_hook(env_extra):
     env = dict(os.environ)
     env.update(env_extra)
     env["PYTHONIOENCODING"] = "utf-8"
+    # 実運用のキャッシュと完全に隔離する（読みも書きもさせない）
+    import tempfile
+    env.setdefault("VG_STATE_FILE", os.path.join(tempfile.gettempdir(), "vg_eval_state.json"))
     p = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "version_guard.py"), "--hook"],
                        capture_output=True, text=True, encoding="utf-8", env=env, timeout=30)
     return p.returncode, p.stdout

@@ -51,6 +51,19 @@ CHANGELOG節の切り出し・hookの無出力/1行警告・フェイルオー�
 - 遅れの検出は npm レジストリの応答に依存します（応答が無い間は警告も出ません）
 - VS Code 拡張の更新は VS Code 側の自動更新に任せます（このツールは表示のみ）
 
+## 関連ツール（Claude Code 運用ファミリー）
+
+同じ思想（機械判定の eval 同梱・フェイルオープン・判断は人間に返す）で作った道具の家族です。
+
+| ツール | 役割 |
+|---|---|
+| [claude-code-hikitsugi](https://github.com/hatohato-lab/claude-code-hikitsugi) | チャット乗り換え時の引き継ぎ（過去→未来） |
+| [claude-code-rules-sync](https://github.com/hatohato-lab/claude-code-rules-sync) | ルール変更の全チャット通知（放送） |
+| [claude-code-kokuban](https://github.com/hatohato-lab/claude-code-kokuban) | チャット間の黒板（双方向の連絡） |
+| [claude-code-context-meter](https://github.com/hatohato-lab/claude-code-context-meter) | 各チャットの容量の見える化（乗り換えどきの判断材料） |
+| **claude-code-version-guard**（本リポジトリ） | Claude Code 本体のバージョンの遅れの見張り |
+| [kaizen-map](https://github.com/hatohato-lab/kaizen-map) | システムの地図と改善候補を1枚のHTMLに |
+
 ## ライセンス
 
 MIT

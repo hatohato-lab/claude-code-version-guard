@@ -27,7 +27,7 @@ from pathlib import Path
 
 PKG = "@anthropic-ai/claude-code"
 CHANGELOG_URL = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
-STATE = Path(__file__).with_name("version-guard.state.json")
+STATE = Path(os.environ.get("VG_STATE_FILE") or Path(__file__).with_name("version-guard.state.json"))
 VER_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)")
 
 
@@ -57,7 +57,7 @@ def hook_message(installed, latest, lag):
     if not a or not b or a >= b:
         return ""
     return ("【バージョン】Claude Code が {} パッチ遅れています（使用中 {} / 最新 {}）。"
-            "更新するときは: npm install -g {}".format(lag or "?", installed, latest, PKG))
+            "更新するときは: npm install -g {}".format(lag if lag else "1以上", installed, latest, PKG))
 
 
 def changelog_section(text, version):
@@ -144,7 +144,12 @@ def get_changelog():
 
 
 def cached_latest(max_age_hours=6.0):
-    """--hook 用。最新バージョンをキャッシュ付きで返す（起動を遅くしない）。"""
+    """--hook 用。最新バージョンをキャッシュ付きで返す（起動を遅くしない）。
+
+    テスト注入（VG_FAKE_LATEST）のときはキャッシュを読みも書きもしない。
+    実運用のキャッシュと eval が互いを汚染した実測バグ（2026-08-31）の再発防止。"""
+    if os.environ.get("VG_FAKE_LATEST"):
+        return os.environ["VG_FAKE_LATEST"]
     try:
         st = json.loads(STATE.read_text(encoding="utf-8"))
         if time.time() - st.get("checked_at", 0) < max_age_hours * 3600 and st.get("latest"):
