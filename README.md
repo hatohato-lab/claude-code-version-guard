@@ -10,6 +10,10 @@ SessionStart hook mode that prints one line only when you are behind
 (zero output and zero tokens when current). Standard library only.
 The rest of this README is in Japanese.
 
+## しくみ（図解）
+
+![しくみ](docs/しくみ.svg)
+
 ## 使い方
 
 ```
